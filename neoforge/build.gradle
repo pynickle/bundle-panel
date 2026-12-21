@@ -1,0 +1,13 @@
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+configurations.developmentNeoForge.extendsFrom configurations.common
+
+repositories { maven { url = 'https://maven.neoforged.net/releases/' } }
+
+dependencies {
+    neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+    bundledCommon(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive = false }
+}

@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+issueTrackerURL = "https://github.com/pynickle/bundle-panel/issues"
+license = "AGPL-3.0-only"
+
+[[mods]]
+modId = "bundle_panel"
+version = "${version}"
+displayName = "Bundle Panel"
+authors = "ENC_Euphony"
+description = '''
+A client-side inventory sidebar to search and manage all carried bundles on vanilla servers.
+'''
+logoFile = "icon.png"
+
+[[dependencies.bundle_panel]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.bundle_panel]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[mixins]]
+config = "bundle_panel.mixins.json"

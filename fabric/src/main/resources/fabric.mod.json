@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "bundle_panel",
+  "version": "${version}",
+  "name": "Bundle Panel",
+  "description": "A client-side inventory sidebar to search and manage all carried bundles on vanilla servers.",
+  "authors": [
+    "ENC_Euphony"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/bundle-panel",
+    "sources": "https://github.com/pynickle/bundle-panel",
+    "issues": "https://github.com/pynickle/bundle-panel/issues"
+  },
+  "license": "AGPL-3.0-only",
+  "icon": "assets/bundle_panel/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.euphony.bundle_panel.fabric.BundlePanelFabricClient"
+    ]
+  },
+  "mixins": [
+    "bundle_panel.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

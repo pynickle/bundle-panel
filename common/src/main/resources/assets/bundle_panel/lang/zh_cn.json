@@ -1,0 +1,21 @@
+{
+  "text.bundle_panel.title": "收纳袋",
+  "text.bundle_panel.open": "收纳袋面板",
+  "text.bundle_panel.back": "返回",
+  "text.bundle_panel.collapse_hint": "收起收纳袋面板",
+  "text.bundle_panel.switch_view": "切换到%s",
+  "text.bundle_panel.search": "搜索物品…",
+  "text.bundle_panel.view.merged": "合并视图",
+  "text.bundle_panel.view.grouped": "分组视图",
+  "text.bundle_panel.empty": "收纳袋为空",
+  "text.bundle_panel.no_results": "无匹配物品",
+  "text.bundle_panel.working": "正在转移…",
+  "text.bundle_panel.failure.none": "",
+  "text.bundle_panel.failure.busy": "已有转移操作正在进行。",
+  "text.bundle_panel.failure.cursor": "光标物品不兼容或已满",
+  "text.bundle_panel.failure.no_space": "没有足够空间",
+  "text.bundle_panel.failure.temporary_slot": "主背包需要一个空格",
+  "text.bundle_panel.failure.changed": "物品已变化，请重试",
+  "text.bundle_panel.failure.unavailable": "物品或收纳袋已不可用",
+  "text.bundle_panel.failure.explicit_target": "请在分组视图选择目标袋"
+}

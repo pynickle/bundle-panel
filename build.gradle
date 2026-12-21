@@ -1,0 +1,58 @@
+plugins {
+    id 'dev.architectury.loom-no-remap' version '1.17.495' apply false
+    id 'architectury-plugin' version '3.5.170'
+}
+
+architectury { minecraft = project.minecraft_version }
+
+subprojects {
+    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'architectury-plugin'
+
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+    base.archivesName = rootProject.mod_id
+
+    dependencies {
+        minecraft "com.mojang:minecraft:$rootProject.minecraft_version"
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+    }
+}
+
+configure([project(':fabric'), project(':neoforge')]) {
+    configurations {
+        common { canBeConsumed = false }
+        bundledCommon { canBeConsumed = false }
+        compileClasspath.extendsFrom common
+        runtimeClasspath.extendsFrom common
+    }
+
+    dependencies {
+        common(project(path: ':common')) { transitive = false }
+    }
+
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand version: project.version
+        }
+    }
+
+    jar {
+        from rootProject.file('LICENSE')
+        from(configurations.bundledCommon.elements.map { files -> files.collect { zipTree(it.asFile) } }) {
+            exclude 'META-INF/MANIFEST.MF', 'architectury.common.json', 'fabric.mod.json'
+        }
+    }
+
+    sourcesJar { from project(':common').sourceSets.main.allSource }
+}

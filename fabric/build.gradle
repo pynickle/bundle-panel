@@ -1,0 +1,12 @@
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations.developmentFabric.extendsFrom configurations.common
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    bundledCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive = false }
+}

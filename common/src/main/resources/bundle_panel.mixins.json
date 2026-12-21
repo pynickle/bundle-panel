@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.euphony.bundle_panel.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "BundlePanelContainerScreenMixin",
+    "BundlePanelInventoryScreenMixin",
+    "BundlePanelRecipeBookScreenMixin",
+    "ClientLevelMixin",
+    "LocalPlayerMixin",
+    "accessor.AbstractContainerScreenInvoker",
+    "accessor.BundlePanelContainerScreenAccessor",
+    "accessor.BundlePanelRecipeBookAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

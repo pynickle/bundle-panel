@@ -1,0 +1,21 @@
+{
+  "text.bundle_panel.title": "Bundles",
+  "text.bundle_panel.open": "Bundle panel",
+  "text.bundle_panel.back": "Back",
+  "text.bundle_panel.collapse_hint": "Collapse bundle panel",
+  "text.bundle_panel.switch_view": "Switch to %s",
+  "text.bundle_panel.search": "Search items…",
+  "text.bundle_panel.view.merged": "Merged view",
+  "text.bundle_panel.view.grouped": "Grouped view",
+  "text.bundle_panel.empty": "Bundles are empty",
+  "text.bundle_panel.no_results": "No matching items",
+  "text.bundle_panel.working": "Transferring…",
+  "text.bundle_panel.failure.none": "",
+  "text.bundle_panel.failure.busy": "A transfer is already in progress.",
+  "text.bundle_panel.failure.cursor": "Cursor full or incompatible",
+  "text.bundle_panel.failure.no_space": "No space available",
+  "text.bundle_panel.failure.temporary_slot": "Free a Main inventory slot",
+  "text.bundle_panel.failure.changed": "Items changed; try again",
+  "text.bundle_panel.failure.unavailable": "Item no longer available",
+  "text.bundle_panel.failure.explicit_target": "Use Grouped view for bags"
+}
