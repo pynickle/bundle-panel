@@ -1,3 +1,13 @@
+## [3.0.0](https://github.com/pynickle/bundle-panel/compare/v2.0.0...v3.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.4.1
+
+### ✨ Features
+
+* port to 26.4.1 ([d8ed4aa](https://github.com/pynickle/bundle-panel/commit/d8ed4aa4c51367d1afff0586453c56efbc9b7f94))
+
 ## [2.0.0](https://github.com/pynickle/bundle-panel/compare/v1.0.0...v2.0.0) (2026-12-21)
 
 ### ⚠ BREAKING CHANGES
