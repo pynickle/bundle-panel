@@ -4,17 +4,26 @@ import com.euphony.bundle_panel.client.events.BundlePanelEvent;
 import com.euphony.bundle_panel.screen.BundlePanelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Catch panel input before the recipe book forwards it to vanilla slots. */
 @Mixin(value = AbstractRecipeBookScreen.class, priority = 2000)
-public abstract class BundlePanelRecipeBookScreenMixin {
+public abstract class BundlePanelRecipeBookScreenMixin extends Screen {
+    protected BundlePanelRecipeBookScreenMixin(Component title) { super(title); }
+
+    @Inject(method = "init", at = @At("TAIL"))
+    private void bundle_panel$registerSearch(CallbackInfo ci) {
+        BundlePanelScreen panel = BundlePanelEvent.panel((Screen) (Object) this);
+        if (panel != null) addWidget(panel.searchField());
+    }
+
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void bundle_panel$clickPanel(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
         BundlePanelScreen panel = BundlePanelEvent.panel((Screen) (Object) this);
@@ -33,9 +42,9 @@ public abstract class BundlePanelRecipeBookScreenMixin {
         if (panel != null && panel.keyPressed(event)) cir.setReturnValue(true);
     }
 
-    @Inject(method = "charTyped", at = @At("HEAD"), cancellable = true)
-    private void bundle_panel$typePanel(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "isInputCaptured", at = @At("RETURN"), cancellable = true)
+    private void bundle_panel$capturePanel(CallbackInfoReturnable<Boolean> cir) {
         BundlePanelScreen panel = BundlePanelEvent.panel((Screen) (Object) this);
-        if (panel != null && panel.charTyped(event)) cir.setReturnValue(true);
+        if (panel != null && panel.capturesInput()) cir.setReturnValue(true);
     }
 }

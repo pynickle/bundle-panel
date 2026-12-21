@@ -1,6 +1,6 @@
 package com.euphony.bundle_panel.service;
 
-import com.euphony.bundle_panel.mixin.accessor.AbstractContainerScreenInvoker;
+import com.euphony.bundle_panel.utils.mc.ScreenUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.component.DataComponents;
@@ -57,7 +57,18 @@ public final class MinecraftBundlePanelMenu implements MenuAdapter {
                 else if (position >= 0 && position <= 8) region = Region.HOTBAR;
                 else if (position == 40) region = Region.OFFHAND;
             }
-            if (slotCaches[i].refresh(menuSlot, region, position)) changed = true;
+            ItemStack item = menuSlot.getItem();
+            int limit = menuSlot.getMaxStackSize();
+            BundleContents contents = item.isEmpty() ? null : item.get(DataComponents.BUNDLE_CONTENTS);
+            int selected = contents == null ? -1 : contents.getSelectedItemIndex();
+            SlotCache cache = slotCaches[i];
+            if (!cache.matches(menuSlot.index, region, position, limit, item, contents, selected)) {
+                List<Stack> entries = contents == null ? List.of()
+                        : contents.itemCopies().map(MinecraftBundlePanelMenu::describeOwned).toList();
+                Slot built = new Slot(menuSlot.index, region, position, describe(item), entries, limit, selected);
+                cache.update(menuSlot.index, region, position, limit, item, contents, selected, built);
+                changed = true;
+            }
         }
         ItemStack carried = screen.getMenu().getCarried();
         BundleContents cursorContents = carried.isEmpty() ? null : carried.get(DataComponents.BUNDLE_CONTENTS);
@@ -93,10 +104,9 @@ public final class MinecraftBundlePanelMenu implements MenuAdapter {
     @Override
     public void click(int id, int button) {
         if (!isValid()) return;
-        net.minecraft.world.inventory.Slot slot = screen.getMenu().getSlot(id);
         // A transfer is many clicks; vanilla would play a bundle sound per item and exhaust the
         // sound pool, so the panel's own clicks stay silent.
-        QuietClicks.run(() -> ((AbstractContainerScreenInvoker) screen).bundle_panel$slotClicked(slot, id, button, ContainerInput.PICKUP));
+        QuietClicks.run(() -> ScreenUtils.clickSlot(screen, id, button, ContainerInput.PICKUP));
     }
 
     @Override
@@ -104,7 +114,7 @@ public final class MinecraftBundlePanelMenu implements MenuAdapter {
         BundleContents contents = screen.getMenu().getSlot(id).getItem().get(DataComponents.BUNDLE_CONTENTS);
         if (contents == null || contents.weight().isError()) return 0;
         ItemStack candidate = displayStack(item).copyWithCount(item.maxStack());
-        return new BundleContents.Mutable(contents).tryInsert(candidate);
+        return contents.asMutable().tryInsert(candidate);
     }
 
     /** Returns a read-only count-1 sample stack for rendering and tooltips without per-frame copies. */
@@ -153,22 +163,24 @@ public final class MinecraftBundlePanelMenu implements MenuAdapter {
 
     private static final class SlotCache {
         private final StackCache stack = new StackCache();
-        private Slot slot;
+        private int id;
+        private Region region;
+        private int position;
+        private int limit;
+        Slot slot;
 
-        boolean refresh(net.minecraft.world.inventory.Slot menuSlot, Region region, int position) {
-            ItemStack item = menuSlot.getItem();
-            int limit = menuSlot.getMaxStackSize();
-            BundleContents contents = item.isEmpty() ? null : item.get(DataComponents.BUNDLE_CONTENTS);
-            int selected = contents == null ? -1 : contents.getSelectedItemIndex();
-            if (slot != null && slot.id() == menuSlot.index && slot.region() == region
-                    && slot.position() == position && slot.limit() == limit && stack.matches(item, contents, selected)) {
-                return false;
-            }
-            List<Stack> entries = contents == null ? List.of()
-                    : contents.itemCopyStream().map(MinecraftBundlePanelMenu::describeOwned).toList();
-            slot = new Slot(menuSlot.index, region, position, describe(item), entries, limit, selected);
-            stack.update(item, contents, selected, slot.stack());
-            return true;
+        boolean matches(int id, Region region, int position, int limit, ItemStack item, BundleContents contents, int selected) {
+            return slot != null && this.id == id && this.region == region && this.position == position
+                    && this.limit == limit && stack.matches(item, contents, selected);
+        }
+
+        void update(int id, Region region, int position, int limit, ItemStack item, BundleContents contents, int selected, Slot slot) {
+            this.id = id;
+            this.region = region;
+            this.position = position;
+            this.limit = limit;
+            this.stack.update(item, contents, selected, slot.stack());
+            this.slot = slot;
         }
     }
 
