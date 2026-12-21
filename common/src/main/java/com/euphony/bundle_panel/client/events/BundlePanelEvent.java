@@ -13,7 +13,6 @@ public final class BundlePanelEvent {
 
     public static BundlePanelScreen panel(Screen screen) {
         if (!(screen instanceof InventoryScreen inventory)) {
-            if (screen == owner && panel != null) close(screen);
             return null;
         }
         if (owner != inventory) {

@@ -27,21 +27,25 @@ public abstract class BundlePanelInventoryScreenMixin extends Screen {
         BundlePanelScreen panel = BundlePanelEvent.panel(screen);
         if (panel != null && panel.replacesInventory()) {
             screen.extractBackground(graphics, x, y, delta);
-            panel.render(graphics, x, y, delta, false);
-            graphics.nextStratum();
-            screen.extractCarriedItem(graphics, x, y);
+            bundle_panel$renderWithCarriedItem(screen, panel, graphics, x, y, delta);
             ci.cancel();
         }
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void bundle_panel$renderSidebar(GuiGraphicsExtractor graphics, int x, int y, float delta, CallbackInfo ci) {
-        BundlePanelScreen panel = BundlePanelEvent.panel((InventoryScreen) (Object) this);
+        InventoryScreen screen = (InventoryScreen) (Object) this;
+        BundlePanelScreen panel = BundlePanelEvent.panel(screen);
         if (panel != null) {
-            panel.render(graphics, x, y, delta, false);
-            graphics.nextStratum();
-            ((InventoryScreen) (Object) this).extractCarriedItem(graphics, x, y);
+            bundle_panel$renderWithCarriedItem(screen, panel, graphics, x, y, delta);
         }
+    }
+
+    private static void bundle_panel$renderWithCarriedItem(
+            InventoryScreen screen, BundlePanelScreen panel, GuiGraphicsExtractor graphics, int x, int y, float delta) {
+        panel.render(graphics, x, y, delta);
+        graphics.nextStratum();
+        screen.extractCarriedItem(graphics, x, y);
     }
 
     @Inject(method = "containerTick", at = @At("TAIL"))

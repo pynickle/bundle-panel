@@ -180,8 +180,8 @@ public final class BundlePanelScreen {
         return available() && shown.expanded() && replacement;
     }
 
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, boolean refreshLayout) {
-        if (refreshLayout || layout == null) {
+    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        if (layout == null) {
             updateLayout();
         }
         if (!available()) return;

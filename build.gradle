@@ -11,7 +11,7 @@ subprojects {
 
     group = rootProject.maven_group
     version = rootProject.mod_version
-    base.archivesName = rootProject.mod_id
+    base.archivesName = rootProject.archives_name
 
     dependencies {
         minecraft "com.mojang:minecraft:$rootProject.minecraft_version"

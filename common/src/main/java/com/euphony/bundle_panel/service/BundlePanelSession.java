@@ -102,10 +102,7 @@ public final class BundlePanelSession {
         pending.clear();
         if (active) {
             recoverTransient();
-            active = false;
-            steps.clear();
-            temporary = -1;
-            secondaryTemporary = -1;
+            resetTransfer();
         }
         outcome = new Outcome(0, Failure.NONE);
         view(view == View.MERGED ? View.GROUPED : View.MERGED);
@@ -476,6 +473,10 @@ public final class BundlePanelSession {
             recoverTransient();
         }
         outcome = new Outcome(moved, failure);
+        resetTransfer();
+    }
+
+    private void resetTransfer() {
         active = false;
         steps.clear();
         temporary = -1;
