@@ -1,6 +1,6 @@
 {
   "branches": [
-    "mc-26.1.2"
+    "mc-26.2"
   ],
   "plugins": [
     [
@@ -111,10 +111,10 @@
       "semantic-release-minecraft",
       {
         "game_versions": [
-          "26.1.2"
+          "26.2"
         ],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 26.1.2] ${ nextRelease.version }",
+        "display_name": "[${ name } 26.2] ${ nextRelease.version }",
         "glob": "${ loader }/build/libs/bundle_panel-${ nextRelease.version }.jar",
         "strategies": [
           {
@@ -134,7 +134,7 @@
         "modrinth": {
           "project_id": "S5fXr4hF",
           "environment": "client_only",
-          "version_number": "${ nextRelease.version }+mc26.1.2-${ loader }"
+          "version_number": "${ nextRelease.version }+mc26.2-${ loader }"
         }
       }
     ]

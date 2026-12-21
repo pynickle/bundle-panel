@@ -2,9 +2,9 @@ name: Build and release
 
 on:
   push:
-    branches: ['mc-26.1.2']
+    branches: ['mc-26.2']
   pull_request:
-    branches: ['mc-26.1.2']
+    branches: ['mc-26.2']
 
 permissions:
   contents: read

@@ -31,7 +31,7 @@ public final class MinecraftBundlePanelMenu implements MenuAdapter {
     public MinecraftBundlePanelMenu(InventoryScreen screen) { this.screen = screen; }
 
     private boolean isValid() {
-        return minecraft.player != null && minecraft.screen == screen
+        return minecraft.player != null && minecraft.gui.screen() == screen
                 && minecraft.player.containerMenu == screen.getMenu() && minecraft.getConnection() != null;
     }
 
